@@ -1,5 +1,5 @@
 import liloStitchFrameB from "../assets/images/frames/lilo_stitch_frames/lilo_stitch_frame_b.png";
-import internDayFrameB from "../assets/images/frames/intern_day_frames/intern_day_frame_b.png";
+import xmasFrameB from "../assets/images/frames/xmas_party_frames/finance_sect_xmas_party_strip.png";
 //! Photo Strip Preview Constants Start
 
 // Frame overlay options
@@ -16,17 +16,11 @@ export const frameOptions = [
     supportedLayouts: ["b"], // Only layout B is supported
     imagePath: liloStitchFrameB,
   },
-  /*     {
-      id: "christmas_party",
-      name: "Christmas Party",
-      supportedLayouts: ["b"], // Only layout B is supported
-      imagePath: xmasFrameB,
-    }, */
   {
-    id: "intern_day",
-    name: "Grand Duty",
+    id: "christmas_party",
+    name: "Christmas Party",
     supportedLayouts: ["b"], // Only layout B is supported
-    imagePath: internDayFrameB,
+    imagePath: xmasFrameB,
   },
 ];
 
