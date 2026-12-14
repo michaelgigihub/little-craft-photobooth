@@ -2,6 +2,7 @@ import { createLazyFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { usePhotoContext } from "../context/PhotoContext";
 import "../assets/css/photo-strip-preview.lazy.css";
+import "../assets/css/photo-filters.css";
 import "../assets/css/footer.css";
 //import liloStitchFrameB from "../assets/images/frames/lilo_stitch_frames/lilo_stitch_frame_b.png";
 //import xmasFrameB from "../assets/images/frames/xmas_party_frames/xmas_frame_b.png";
@@ -13,7 +14,7 @@ import { downloadAsJPEG } from "../assets/javascript/downloadJpeg.js";
 import { downloadAsGIF } from "../assets/javascript/downloadGif.js";
 import { downloadIndividualImages } from "../assets/javascript/downloadIndividualImages.js";
 import { generatePhotoStrip } from "../assets/javascript/generatePhotoStrip.js";
-import { frameOptions, colorOptions } from "../constants";
+import { frameOptions, colorOptions, filterOptions } from "../constants";
 
 export const Route = createLazyFileRoute("/photo-strip-preview")({
   component: PhotoStripPreviewComponent,
@@ -28,6 +29,7 @@ function PhotoStripPreviewComponent() {
   const [isGeneratingGif, setIsGeneratingGif] = useState(false);
   const [frameColor, setFrameColor] = useState("#ffffff"); // Default white frame
   const [selectedFrame, setSelectedFrame] = useState(null); // Default no frame
+  const [selectedFilter, setSelectedFilter] = useState(filterOptions[0]); // Default original (no filter)
   const [showPromoModal, setShowPromoModal] = useState(false);
   const [pendingDownloadType, setPendingDownloadType] = useState(null); // 'jpeg' or 'gif'
   const [showQuoteModal, setShowQuoteModal] = useState(false);
@@ -124,12 +126,12 @@ function PhotoStripPreviewComponent() {
     }
   }, [hasActiveSession, photoSession.photos, navigate]);
 
-  // Generate the photo strip when component mounts or frame color changes
+  // Generate the photo strip when component mounts or frame color/frame/filter changes
   useEffect(() => {
     if (photos && photos.length > 0) {
       handleGeneratePhotoStrip();
     }
-  }, [photos, frameColor, selectedFrame]);
+  }, [photos, frameColor, selectedFrame, selectedFilter]);
   // Wrapper function to call the external generatePhotoStrip function
   const handleGeneratePhotoStrip = async () => {
     await generatePhotoStrip({
@@ -138,6 +140,7 @@ function PhotoStripPreviewComponent() {
       layout,
       frameColor,
       selectedFrame,
+      selectedFilter,
       canvasWidth,
       canvasHeight,
       stripWidth,
@@ -261,7 +264,8 @@ function PhotoStripPreviewComponent() {
             onPrintStatusChange={setPrintStatus}
           />
         </div>{" "}
-        <div className="color-picker-container">
+        <div className="strip-controls-column">
+          <div className="color-picker-container">
           <p>Choose Frame Color:</p>
           <div className="color-options">
             {colorOptions.map((option) => (
@@ -320,6 +324,40 @@ function PhotoStripPreviewComponent() {
               })}
             </div>
           </div>
+        </div>
+        {/* Separate Filter Picker Container */}
+        <div className="filter-picker-container">
+          <p>Choose Photo Filter:</p>
+          <div className="filter-options-grid">
+            {filterOptions.map((filter) => {
+              const isSelected = selectedFilter?.id === filter.id;
+
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  className={`filter-option-card ${isSelected ? "selected" : ""}`}
+                  onClick={() => setSelectedFilter(filter)}
+                  aria-label={`Select ${filter.name} (${filter.subtitle}) filter`}
+                  aria-pressed={isSelected}
+                  title={`${filter.name} — ${filter.subtitle}`}
+                >
+                  <div className="filter-thumbnail-wrapper">
+                    <img
+                      src={photos[0]}
+                      alt={`${filter.name} preview`}
+                      className={`filter-thumbnail ${filter.className}`}
+                    />
+                  </div>
+                  <span className="filter-option-name">{filter.name}</span>
+                  <span className="filter-option-subtitle">
+                    {filter.subtitle}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         </div>
       </div>
       {stripGenerated && (

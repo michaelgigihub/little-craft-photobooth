@@ -28,6 +28,15 @@
   margin: 0 auto;
 }
 
+.strip-controls-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 340px;
+}
+
 /* For tablets and larger screens, use row layout */
 @media (min-width: 768px) {
   .strip-preview-container {
@@ -41,10 +50,15 @@
     flex: 2;
   }
 
-  .color-picker-container {
+  .strip-controls-column {
     flex: 1;
     margin-top: 3rem; /* Align with top of canvas better */
-    max-width: 220px;
+    max-width: 240px;
+  }
+
+  .color-picker-container {
+    margin: 0;
+    width: 100%;
   }
 }
 

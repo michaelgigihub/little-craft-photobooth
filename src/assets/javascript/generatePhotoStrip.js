@@ -1,3 +1,8 @@
+import {
+  isCanvasFilterSupported,
+  applyCssFilterToImage,
+} from "./canvasFilterFallback.js";
+
 // Function to determine if a color is dark or light
 // Returns true if the color is dark, false if it's light
 const isColorDark = (hexColor) => {
@@ -34,6 +39,7 @@ export const generatePhotoStrip = async ({
   layout,
   frameColor,
   selectedFrame,
+  selectedFilter,
   canvasWidth,
   canvasHeight,
   stripWidth,
@@ -58,6 +64,13 @@ export const generatePhotoStrip = async ({
   try {
     // Load all images
     const images = await Promise.all(photos.map(loadImage));
+
+    // Resolve CSS filter string from :root custom property (falls back to "none")
+    const rootStylesForFilter = getComputedStyle(document.documentElement);
+    const activeFilter = selectedFilter?.cssVar
+      ? rootStylesForFilter.getPropertyValue(selectedFilter.cssVar).trim() ||
+        "none"
+      : "none";
 
     // Calculate layout dimensions based on selected layout
     let photoWidth, photoHeight, cols, rows;
@@ -132,8 +145,21 @@ export const generatePhotoStrip = async ({
       ctx.rect(x, y, photoWidth, photoHeight);
       ctx.clip();
 
-      // Draw the image (already flipped during capture, so no need to flip again)
-      ctx.drawImage(img, x + offsetX, y + offsetY, drawWidth, drawHeight);
+      // Apply CSS filter only to the photo itself (not frame background, watermark, or overlay)
+      const useNativeFilter = isCanvasFilterSupported();
+      if (useNativeFilter) {
+        ctx.filter = activeFilter;
+        ctx.drawImage(img, x + offsetX, y + offsetY, drawWidth, drawHeight);
+      } else {
+        const filteredSource = applyCssFilterToImage(img, activeFilter);
+        ctx.drawImage(
+          filteredSource,
+          x + offsetX,
+          y + offsetY,
+          drawWidth,
+          drawHeight
+        );
+      }
       ctx.restore();
     });
 

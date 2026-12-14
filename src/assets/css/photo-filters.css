@@ -1,0 +1,141 @@
+/* =========================================================
+   Photo Strip CSS Filters & Filter Picker UI
+   Applied only to photos inside the photostrip (not frame).
+   ========================================================= */
+
+:root {
+  --photo-filter-original: none;
+  --photo-filter-noir: grayscale(100%) contrast(145%) brightness(95%);
+  --photo-filter-natural-glow: sepia(18%) saturate(118%) brightness(106%)
+    contrast(94%) hue-rotate(-4deg);
+  --photo-filter-studio-soft: grayscale(100%) brightness(114%) contrast(116%);
+  --photo-filter-kodak-gold: sepia(28%) saturate(125%) contrast(88%)
+    brightness(103%) hue-rotate(-6deg);
+  --photo-filter-ccd: saturate(85%) contrast(118%) brightness(104%)
+    hue-rotate(8deg);
+}
+
+/* Filter classes used on UI thumbnail previews */
+.photo-filter-original {
+  filter: var(--photo-filter-original);
+}
+
+.photo-filter-noir {
+  filter: var(--photo-filter-noir);
+}
+
+.photo-filter-natural-glow {
+  filter: var(--photo-filter-natural-glow);
+}
+
+.photo-filter-studio-soft {
+  filter: var(--photo-filter-studio-soft);
+}
+
+.photo-filter-kodak-gold {
+  filter: var(--photo-filter-kodak-gold);
+}
+
+.photo-filter-ccd {
+  filter: var(--photo-filter-ccd);
+}
+
+/* Separate Filter Picker Container below color-picker-container */
+.filter-picker-container {
+  margin: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.filter-picker-container p {
+  margin-bottom: 0.75rem;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--color-text-on-primary-black);
+}
+
+.filter-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.filter-option-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  text-align: center;
+}
+
+.filter-option-card:hover {
+  border-color: var(--color-selected);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(46, 63, 89, 0.12);
+}
+
+.filter-option-card.selected {
+  border-color: var(--color-selected);
+  background-color: rgba(123, 178, 217, 0.16);
+  box-shadow: 0 2px 8px rgba(123, 178, 217, 0.35);
+}
+
+.filter-thumbnail-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #eaeaea;
+  margin-bottom: 5px;
+}
+
+.filter-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.filter-option-name {
+  font-size: 0.82rem;
+  font-weight: bold;
+  color: var(--color-text-on-primary-black);
+  line-height: 1.2;
+}
+
+.filter-option-subtitle {
+  font-size: 0.68rem;
+  color: var(--color-secondary);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+@media (max-width: 767px) {
+  .filter-options-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-options-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

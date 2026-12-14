@@ -34,4 +34,50 @@ export const colorOptions = [
   { color: "#E6E6FA", name: "Lavender" },
 ];
 
+// Photo filter options for photostrip photos
+export const filterOptions = [
+  {
+    id: "original",
+    name: "Original",
+    subtitle: "No Filter",
+    className: "photo-filter-original",
+    cssVar: "--photo-filter-original",
+  },
+  {
+    id: "noir",
+    name: "Noir",
+    subtitle: "Dark Room B&W",
+    className: "photo-filter-noir",
+    cssVar: "--photo-filter-noir",
+  },
+  {
+    id: "natural-glow",
+    name: "Natural Glow",
+    subtitle: "Warm Portra Film",
+    className: "photo-filter-natural-glow",
+    cssVar: "--photo-filter-natural-glow",
+  },
+  {
+    id: "studio-soft",
+    name: "Studio Soft",
+    subtitle: "Glam Beauty B&W",
+    className: "photo-filter-studio-soft",
+    cssVar: "--photo-filter-studio-soft",
+  },
+  {
+    id: "kodak-gold",
+    name: "Kodak Gold",
+    subtitle: "90s Soft Matte",
+    className: "photo-filter-kodak-gold",
+    cssVar: "--photo-filter-kodak-gold",
+  },
+  {
+    id: "ccd",
+    name: "CCD",
+    subtitle: "Y2K Chrome",
+    className: "photo-filter-ccd",
+    cssVar: "--photo-filter-ccd",
+  },
+];
+
 //! Photo Strip Preview Constants End
