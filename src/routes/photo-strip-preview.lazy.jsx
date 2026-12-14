@@ -6,6 +6,7 @@ import "../assets/css/footer.css";
 //import liloStitchFrameB from "../assets/images/frames/lilo_stitch_frames/lilo_stitch_frame_b.png";
 //import xmasFrameB from "../assets/images/frames/xmas_party_frames/xmas_frame_b.png";
 import Footer from "../components/Footer";
+import PhotoStripPrinter from "../components/PhotoStripPrinter";
 import PromoModal from "../components/PromoModal";
 import QuoteModal from "../components/QuoteModal";
 import { downloadAsJPEG } from "../assets/javascript/downloadJpeg.js";
@@ -23,6 +24,7 @@ function PhotoStripPreviewComponent() {
   const { photoSession, resetSession, hasActiveSession } = usePhotoContext();
   const canvasRef = useRef(null);
   const [stripGenerated, setStripGenerated] = useState(false);
+  const [printStatus, setPrintStatus] = useState("idle"); // 'idle' | 'printing' | 'ready'
   const [isGeneratingGif, setIsGeneratingGif] = useState(false);
   const [frameColor, setFrameColor] = useState("#ffffff"); // Default white frame
   const [selectedFrame, setSelectedFrame] = useState(null); // Default no frame
@@ -143,7 +145,9 @@ function PhotoStripPreviewComponent() {
       photoGap,
       setStripGenerated,
     });
-  }; // Early return check - must be AFTER all hooks have been called
+  };
+
+  // Early return check - must be AFTER all hooks have been called
 
   // For local sessions without photos
   if (!hasActiveSession() || !photos || photos.length === 0) {
@@ -250,9 +254,11 @@ function PhotoStripPreviewComponent() {
       </div>{" "}
       <div className="strip-preview-container">
         <div className="canvas-container">
-          <canvas
-            ref={canvasRef}
-            className={`photo-strip-canvas ${layout === "d" ? "layout-d" : ""}`}
+          <PhotoStripPrinter
+            canvasRef={canvasRef}
+            layout={layout}
+            stripGenerated={stripGenerated}
+            onPrintStatusChange={setPrintStatus}
           />
         </div>{" "}
         <div className="color-picker-container">
@@ -317,7 +323,9 @@ function PhotoStripPreviewComponent() {
         </div>
       </div>
       {stripGenerated && (
-        <div className="download-controls">
+        <div
+          className={`download-controls ${printStatus === "ready" ? "revealed" : "printing"}`}
+        >
           <p>Download Your Photo Strip</p>{" "}
           <div className="download-buttons">
             <button

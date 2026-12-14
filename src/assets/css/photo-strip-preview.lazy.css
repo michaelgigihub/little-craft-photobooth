@@ -52,7 +52,8 @@
   margin: 1rem 0;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  width: 100%;
 }
 
 .photo-strip-canvas {
@@ -73,12 +74,8 @@
 
 /* Adjust canvas size for larger screens */
 @media (min-width: 768px) {
-  /*   .photo-strip-canvas {
-    max-width: 30%;
-  } */
-  /* Special width for layout D (2 photos per row) */
   .photo-strip-canvas.layout-d {
-    max-width: 48%;
+    max-width: 100%;
   }
   .download-controls p {
     margin-bottom: 1rem;
@@ -90,6 +87,21 @@
   text-align: center;
   width: 100%;
   max-width: 500px;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.download-controls.printing {
+  opacity: 0.45;
+  pointer-events: none;
+  transform: translateY(6px);
+}
+
+.download-controls.revealed {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .download-controls h3 {

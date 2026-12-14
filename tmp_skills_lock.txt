@@ -1,0 +1,23 @@
+﻿commit e852dc6a1fd33f4d5a9bb08875b51860c98fc5a7
+Author: ALWindows <bookorea7@gmail.com>
+Date:   Fri Jun 26 22:29:50 2026 +0800
+
+    feat: integrate GSAP and useGSAP hook for animations on the about page
+
+diff --git a/skills-lock.json b/skills-lock.json
+new file mode 100644
+index 0000000..3c6cef1
+--- /dev/null
++++ b/skills-lock.json
+@@ -0,0 +1,11 @@
++{
++  "version": 1,
++  "skills": {
++    "gsap-react": {
++      "source": "greensock/gsap-skills",
++      "sourceType": "github",
++      "skillPath": "skills/gsap-react/SKILL.md",
++      "computedHash": "255206fb6a4a079ad73b4a12e7c63197dc451a8549c7ac4e852b50ff74ef3bd6"
++    }
++  }
++}

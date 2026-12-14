@@ -1,0 +1,352 @@
+/* Real-world photo booth dispenser machine, rollers & catcher platform */
+.printer-dispenser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Viewport-fit mode active only while printing so full box & strip fit on screen */
+.printer-dispenser.viewport-fit,
+.printer-dispenser.layout-d.viewport-fit {
+  width: var(--printer-fit-width, 220px);
+  max-width: 100%;
+}
+
+.printer-dispenser.viewport-fit .printer-machine-frame {
+  padding: 0.65rem 0.75rem 1rem;
+}
+
+.printer-dispenser.viewport-fit .printer-slot-header {
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.printer-dispenser.viewport-fit .printer-status-text {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+}
+
+.printer-dispenser.viewport-fit .replay-print-btn {
+  padding: 0.25rem 0.45rem;
+}
+
+.printer-dispenser.viewport-fit .replay-print-btn span {
+  display: none;
+}
+
+.printer-dispenser.viewport-fit .strip-eject-viewport {
+  padding: 2px 10px 4px;
+}
+
+.printer-dispenser.viewport-fit .strip-slot-cast-shadow {
+  left: 10px;
+  right: 10px;
+}
+
+/* Vertical Retro Navy Enamel machine backplate */
+.printer-machine-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0.9rem 1rem 1.35rem;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    #3d5375 0%,
+    var(--color-primary) 45%,
+    #223044 100%
+  );
+  border: 1px solid #1c2738;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.35),
+    0 14px 28px rgba(31, 44, 63, 0.22);
+}
+
+.printer-slot-unit {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
+
+.printer-slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.printer-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.printer-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #6c7a89;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.printer-led.printing {
+  background-color: #f6b93b;
+  box-shadow:
+    0 0 8px rgba(246, 185, 59, 0.9),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  animation: printerLedPulse 0.65s ease-in-out infinite alternate;
+}
+
+.printer-led.ready {
+  background-color: var(--color-green);
+  box-shadow:
+    0 0 8px rgba(133, 182, 84, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes printerLedPulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.printer-status-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.replay-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.replay-print-btn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.replay-print-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Recessed dispenser slot split across Z-layers so strip emerges between rollers */
+.printer-roller-top-housing {
+  padding: 6px 10px 4px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #0b1018 0%, #101722 100%);
+  border: 1px solid #16202e;
+  border-bottom: none;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.9);
+}
+
+.printer-roller-cavity-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: 4px 10px 6px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #101722 0%, #141c28 100%);
+  border: 1px solid #16202e;
+  border-top: none;
+  box-shadow:
+    inset 0 -3px 8px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.printer-roller {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 10px;
+}
+
+.roller-sleeve {
+  flex: 1;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #3b4452 0%,
+    #1a1f28 45%,
+    #0e1218 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    0 2px 3px rgba(0, 0, 0, 0.65);
+}
+
+.roller-axle {
+  width: 14%;
+  height: 5px;
+  background: linear-gradient(180deg, #b8c5d6 0%, #6e7f96 55%, #3c4859 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Overflow-hidden viewport starting right between the top and bottom rollers */
+.strip-eject-viewport {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  overflow: hidden;
+  margin-top: -1px;
+  margin-bottom: -10px;
+  padding: 2px 14px 4px;
+  display: flex;
+  justify-content: center;
+}
+
+.strip-slot-cast-shadow {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 15, 24, 0.55) 0%,
+    rgba(10, 15, 24, 0.18) 55%,
+    rgba(10, 15, 24, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.strip-paper-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
+
+/* 3D Protruding Catcher / Landing Platform */
+.printer-catcher-tray {
+  position: relative;
+  width: calc(100% + 12px);
+  margin-left: -6px;
+  margin-right: -6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.catcher-tray-backwall {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 12px);
+  height: 10px;
+  background: linear-gradient(180deg, #16202e 0%, #1d2a3d 100%);
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.65);
+}
+
+.catcher-tray-shelf {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(180deg, #2b3c54 0%, #4b6588 65%, #5b789f 100%);
+  border-radius: 6px 6px 0 0;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.catcher-contact-shadow {
+  width: 82%;
+  height: 8px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 15, 24, 0.65) 0%,
+    rgba(10, 15, 24, 0.25) 55%,
+    rgba(10, 15, 24, 0) 100%
+  );
+  opacity: 0;
+}
+
+.catcher-tray-lip {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(
+    180deg,
+    #6280a8 0%,
+    var(--color-secondary) 28%,
+    var(--color-primary) 72%,
+    #182231 100%
+  );
+  border-radius: 3px 3px 14px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 10px 18px rgba(15, 22, 34, 0.42),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 768px) {
+  /* Special width for layout D (2 photos per row) */
+  .printer-dispenser.layout-d {
+    max-width: 48%;
+  }
+}
+
+@media (max-width: 576px) {
+  .printer-machine-frame {
+    padding: 0.7rem 0.65rem 1.05rem;
+    border-radius: 12px;
+  }
+
+  .strip-eject-viewport {
+    padding: 2px 8px 4px;
+  }
+
+  .strip-slot-cast-shadow {
+    left: 8px;
+    right: 8px;
+  }
+
+  .printer-catcher-tray {
+    width: calc(100% + 6px);
+    margin-left: -3px;
+    margin-right: -3px;
+  }
+}
